@@ -3,7 +3,7 @@ from __future__ import annotations
 import html
 import os
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pandas as pd
 import streamlit as st
@@ -470,6 +470,15 @@ with tabs[1]:
             with st.container(border=True):
                 st.write(f"**{rec.student_name} ({rec.student_roll})** uploaded handwritten work for **Q1 & Q4**")
                 img_path = Path(hw_qs[0].source_file)
+                if not img_path.exists():
+                    fname = PureWindowsPath(hw_qs[0].source_file).name
+                    for candidate in (
+                        DATA_PACK_DIR / "submissions" / "portal" / fname,
+                        ROOT / "data" / "custom_uploads" / fname,
+                    ):
+                        if candidate.exists():
+                            img_path = candidate
+                            break
                 c_img, c_txt = st.columns([1, 1])
                 with c_img:
                     if img_path.exists():
