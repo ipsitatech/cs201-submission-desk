@@ -2,8 +2,9 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-data/
-*.db
+data/*
+!data/desk.db
+!data/eval_desk.db
 .streamlit/
 docs/demo_script.md
 docs/demo_script.pdf
